@@ -164,9 +164,9 @@ h1 {
 
 .panel {
   width: min(82vw, 840px);
-  height: 70vh; /* Ajuste para un bloque de texto más compacto y estilizado */
+  height: 70vh;
   display: grid;
-  grid-template-rows: auto auto 1fr; /* Removida la fila reservada para fotos */
+  grid-template-rows: auto auto 1fr;
   gap: 1.25rem;
   padding: clamp(1.5rem, 4vw, 2.8rem);
   border: 1px solid var(--linea);
@@ -183,7 +183,6 @@ h1 {
   line-height: 1.1;
 }
 
-/* Espacio interno optimizado para lectura */
 .scroll-interno {
   overflow-y: auto;
   padding-right: 0.75rem;
@@ -206,7 +205,6 @@ h1 {
   color: #333333;
 }
 
-/* Personalización de la barra de scroll sutil */
 .scroll-interno::-webkit-scrollbar {
   width: 5px;
 }
@@ -281,11 +279,15 @@ h1 {
   .flecha { animation: none; }
 }
 
-/* Estilos del Botón de Redirección */
+/* ==========================================================================
+   Contenedor y Estilos para los dos Botones (Alineación Mejorada)
+   ========================================================================== */
 .contenedor-boton {
-  margin-top: 3rem;
+  margin-top: 3.5rem;
   display: flex;
   justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap; /* Soporte para que se acomoden uno abajo del otro en móviles */
 }
 
 .btn-recomendador {
@@ -294,18 +296,30 @@ h1 {
   color: #ffffff;
   font-family: Inter, Arial, sans-serif;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   text-decoration: none;
-  padding: 1rem 2.5rem;
+  padding: 1rem 2.2rem;
   border-radius: 50px;
-  box-shadow: 0 8px 24px rgba(181, 72, 76, 0.3);
+  box-shadow: 0 8px 24px rgba(181, 72, 76, 0.25);
+  text-align: center;
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-recomendador:hover {
   background-color: #943538;
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(181, 72, 76, 0.45);
+  box-shadow: 0 12px 28px rgba(181, 72, 76, 0.4);
+}
+
+/* Variación del Segundo Botón (Estilo azul elegante) */
+.btn-recomendador.btn-secundario {
+  background-color: var(--azul);
+  box-shadow: 0 8px 24px rgba(39, 110, 146, 0.25);
+}
+
+.btn-recomendador.btn-secundario:hover {
+  background-color: #1c526e;
+  box-shadow: 0 12px 28px rgba(39, 110, 146, 0.4);
 }
 
 .btn-recomendador:active {
