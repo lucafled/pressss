@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Evidencia 2: Impacto de TikTok y Sistema de Recomendación</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="portada">
+      <p class="etiqueta">Evidencia 2 &bull; Analítica de Datos Musicales</p>
+      <h1>Un recorrido por los impactos de TikTok en nuestros gustos musicales y su modelado algorítmico.</h1>
+      <p class="bajada">
+        Análisis exploratorio, consideraciones éticas y despliegue de un sistema de recomendación interactivo basado en el comportamiento de consumo de jóvenes universitarios.
+      </p>
+      <div class="meta-bloque">
+        <p class="meta"><strong>Equipo:</strong> Los Algorítmicos</p>
+        <p class="meta"><strong>Grupo:</strong> 570 / 601</p>
+        <p class="meta">
+          <strong>Integrantes:</strong> <br>
+          Luca Flores A01783655 &bull; Ximena Hernandez A01782567 &bull; 
+          Daniela Medina A01789070 &bull; Oswaldo Domínguez A01783184
+        </p>
+        <p class="meta links-proyecto">
+          <a href="https://github.com/lucafled/RECOMENDADOR-FINAL" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a> &bull; 
+          <a href="https://lucafled.github.io/RECOMENDADOR-FINAL/" target="_blank" rel="noopener noreferrer">Sitio Web del Recomendador</a>
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="lead">
+          ¿Cómo transforma el algoritmo de TikTok nuestra identidad musical? Desliza horizontalmente para explorar el ciclo completo de los datos, desde la encuesta hasta el algoritmo $k$-NN.
+        </p>
+        <div class="indicador-scroll" aria-hidden="true">
+          <span class="flecha"></span>
+        </div>
+      </section>
+
+      <section class="recorrido" id="recorrido" aria-label="Relato con desplazamiento horizontal">
+        <div class="visor">
+          <div class="barra">
+            <span id="progreso"></span>
+          </div>
+
+          <div class="pista" id="pista">
+            
+            <article class="panel panel-contexto">
+              <p class="etiqueta">1. Contexto e Introducción</p>
+              <h2>Justificación y Objetivos</h2>
+              <div class="scroll-interno">
+                <p><strong>¿Qué problema resuelven los sistemas de recomendación?</strong> Resuelven la sobrecarga de información (infoxicación) mitigando la fatiga de elección de los usuarios en plataformas de streaming, filtrando catálogos masivos para entregar contenido altamente personalizado.</p>
+                <p><strong>¿Qué tipo de recomendador implementaron?</strong> Desarrollamos un sistema de <strong>Filtrado Colaborativo Ítem-Ítem</strong> optimizado mediante el Algoritmo de Vecinos Más Cercanos ($k$-NN) y corregido a través de un Promedio Bayesiano.</p>
+                <p><strong>¿En qué contextos se utilizan?</strong> Son pilares en plataformas de entretenimiento (Spotify, Netflix), comercio electrónico (Amazon) y redes sociales de formato corto (TikTok), donde la retención y el engagement dependen de predecir con precisión los intereses inmediatos del usuario.</p>
+              </div>
+            </article>
+
+            <article class="panel panel-datos">
+              <p class="etiqueta">2. Recolección y Ética</p>
+              <h2>Diseño de la Encuesta</h2>
+              <div class="scroll-interno">
+                <p><strong>Universo de aplicación:</strong> Una muestra controlada de 25 a 30 estudiantes universitarios de entre 18 y 22 años.</p>
+                <p><strong>Variables Recopiladas:</strong> Datos demográficos (Edad, Ocupación, Identidad de Género Incluyente), Género musical favorito y la calificación cuantitativa individual (escala 1-5) para un catálogo seleccionado de 30 canciones icónicas.</p>
+                <p><strong>Ética de Datos:</strong> Implementamos un módulo obligatorio de <strong>Consentimiento Informado</strong> y un Aviso de Privacidad visible. La base de datos fue sometida a una <strong>anonimización estricta</strong> sustituyendo nombres y datos crudos por identificadores hash indexados (ID_Usuario), protegiendo la identidad de la comunidad estudiantil.</p>
+              </div>
+              <div class="visual contenedor-foto">
+                <img src="perfilrespuesta.png" alt="Variables y perfil de la encuesta" class="foto-panel">
+              </div>
+            </article>
+
+            <article class="panel panel-limpieza">
+              <p class="etiqueta">3. Ingeniería de Datos</p>
+              <h2>Limpieza y Preparación</h2>
+              <div class="scroll-interno">
+                <p><strong>Estructuración Original:</strong> Los datos nativos de la encuesta se exportaron en archivos tabulares distribuidos en formato <code>.csv</code> crudo, presentando inconsistencias tipográficas, strings con espacios y registros truncados.</p>
+                <p><strong>Procesamiento y Transformaciones:</strong></p>
+                <ul>
+                  <li><strong>Sustitución crítica de 0 a NaN:</strong> Las canciones no conocidas o no evaluadas por los usuarios se codificaron explícitamente como <code>NaN</code> (Not a Number) en Pandas, evitando que el valor cero sesgara de manera negativa las distancias vectoriales y los promedios reales.</li>
+                  <li><strong>Conversión de Tipos:</strong> Homogeneización de la variable Edad a enteros (<code>int</code>) y las matrices de votación a flotantes (<code>float64</code>).</li>
+                  <li>Mapeo y limpieza de valores string en la pregunta abierta de emociones mediante eliminación de caracteres especiales y capitalización estandarizada.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="panel panel-eda">
+              <p class="etiqueta">4. Análisis Exploratorio</p>
+              <h2>Hallazgos del EDA</h2>
+              <div class="scroll-interno">
+                <p>Utilizando gráficas de barras, histogramas y nubes de palabras, identificamos los siguientes patrones clave:</p>
+                <ul>
+                  <li><strong>Edad ↔️ Género favorito:</strong> En el bloque de 18-22 años se observa una fuerte y transversal predilección hacia la <em>música alternativa</em> y el indie, impulsado de manera orgánica por tendencias del ecosistema de creadores en redes.</li>
+                  <li><strong>Ocupación ↔️ Género favorito:</strong> Al ser un ecosistema predominantemente estudiantil, los géneros alternativos actúan como fondos de concentración, mientras que la electrónica se liga a momentos de descompresión.</li>
+                  <li><strong>Género ↔️ Género favorito:</strong> Las gráficas de contingencia revelaron una distribución equitativa de preferencias, desmitificando estereotipos tradicionales de segmentación musical por género biológico.</li>
+                </ul>
+                <p><strong>Calidad Analítica:</strong> La principal limitación radica en el tamaño y sesgo de selección de la muestra (por conveniencia universitaria). No se pueden generalizar los hallazgos a toda la población del país.</p>
+              </div>
+              <div class="visual contenedor-foto">
+                <img src="generomusical.png" alt="Distribución de géneros del EDA" class="foto-panel">
+              </div>
+            </article>
+
+            <article class="panel panel-bayesi">
+              <p class="etiqueta">5. Tratamiento Estadístico</p>
+              <h2>Promedio Bayesiano</h2>
+              <div class="scroll-interno">
+                <p><strong>Explicación y Justificación:</strong> El promedio simple es sumamente vulnerable al sesgo de muestras pequeñas (una canción con un único voto de 5 estrellas tendría un promedio perfecto de 5.0). El Promedio Bayesiano corrige esto introduciendo una constante de amortiguación basada en la media global y un número mínimo de votos requeridos.</p>
+                <p><strong>Fórmula implementada:</strong></p>
+                <p style="text-align:center; font-family:monospace; background:#f5f0e8; padding:0.5rem; border-radius:4px;">
+                  BR = (v * R + m * C) / (v + m)
+                </p>
+                <p>Donde <em>v</em> es el número de votos de la canción, <em>R</em> su promedio simple, <em>m</em> el umbral mínimo de votos del catálogo, y <em>C</em> la media de calificaciones de todo el dataset. Así, las canciones poco votadas son arrastradas de forma segura hacia la media hasta ganar representatividad estadística.</p>
+              </div>
+              <div class="visual contenedor-foto">
+                <img src="cancionmejorvalorada.png" alt="Análisis de Calificaciones con Promedio Bayesiano" class="foto-panel">
+              </div>
+            </article>
+
+            <article class="panel panel-modelo">
+              <p class="etiqueta">6. Sistema de Recomendación</p>
+              <h2>Construcción del Modelo</h2>
+              <div class="scroll-interno">
+                <p><strong>Flujo Ítem-Ítem:</strong> El sistema evalúa las relaciones existentes entre los ítems (las canciones) a partir del comportamiento de los usuarios en lugar de construir perfiles fijos de consumidores.</p>
+                <p><strong>Preparación de Matrices:</strong></p>
+                <ul>
+                  <li><strong>Formato Largo (Long):</strong> Estructura transaccional nativa <code>[ID_Usuario, ID_Cancion, Calificacion]</code>.</li>
+                  <li><strong>Formato Ancho (Wide) / Matriz Ítem-Usuario:</strong> Tabla pivoteada tridimensional donde las filas representan canciones indexadas, las columnas corresponden a los ID anonimizados de los usuarios, y las intersecciones albergan los pesos vectoriales de calificación limpia.</li>
+                </ul>
+              </div>
+              <div class="visual contenedor-foto">
+                <img src="rockyenergia.png" alt="Preparación de matrices vectoriales" class="foto-panel">
+              </div>
+            </article>
+
+            <article class="panel panel-knn">
+              <p class="etiqueta">7. Algoritmo y Funcionamiento</p>
+              <h2>Funcionamiento de kNN</h2>
+              <div class="scroll-interno">
+                <p><strong>Concepto de Similitud:</strong> Las canciones son proyectadas como vectores en un espacio de n-dimensiones. La proximidad se mide calculando la <em>similitud de coseno</em> de sus ángulos vectoriales de votación.</p>
+                <p><strong>Algoritmo k-Vecinos Más Cercanos ($k$-NN):</strong> Al seleccionar una canción base, el clasificador matemático localiza los $k$ elementos que presentan la menor distancia geométrica relativa, agrupándolos como los vecinos idóneos.</p>
+                <p><strong>Métricas e Insights de Evaluación:</strong></p>
+                <ul>
+                  <li><strong>Dispersión (Sparsity):</strong> Se identificó un alto índice de dispersión en la matriz dado que no todos los estudiantes conocen los 30 reactivos, requiriendo un ajuste fino de vecindades para evitar recomendaciones redundantes.</li>
+                  <li>Clásicos generacionales como "Billie Jean" de Michael Jackson y "Smells Like Teen Spirit" de Nirvana presentaron las vecindades más robustas debido a su alta tasa de interacción y reconocimiento.</li>
+                </ul>
+              </div>
+              <div class="visual contenedor-foto">
+                <img src="electronicaymov.png" alt="Similitud y kNN de canciones" class="foto-panel">
+              </div>
+            </article>
+
+            <article class="panel panel-adicional">
+              <p class="etiqueta">8. Trabajo Adicional</p>
+              <h2>Profundización Metodológica</h2>
+              <div class="scroll-interno">
+                <p>Como valor añadido al proyecto, desarrollamos un filtro de exclusión para la <strong>Recomendación de canciones no consumidas</strong>. El sistema contrasta el vector histórico del usuario en tiempo real y remueve activamente de las sugerencias finales aquellas piezas que el estudiante ya haya calificado en la encuesta original.</p>
+                <p><strong>Comparación de Resultados:</strong> Esto incrementa el ratio de descubrimiento musical genuino y evita el estancamiento del recomendador, garantizando que el usuario reciba propuestas verdaderamente novedosas e inexploradas dentro de su espectro de similitud.</p>
+              </div>
+              <div class="visual contenedor-foto">
+                <img src="emociones.png" alt="Mapeo extendido de analítica" class="foto-panel">
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="nota-final">
+        <p class="etiqueta">9. Reflexión Crítica y Conclusiones</p>
+        <h2>Analítica Cultural y el Algoritmo</h2>
+        <div class="conclusiones-texto">
+          <p>
+            <strong>Sesgos y Estereotipos:</strong> Al iniciar el análisis asumíamos ideas preconcebidas sobre una separación estricta de gustos musicales basada en el género o la edad. Los datos nos demostraron un panorama mucho más fluido, donde los fenómenos de viralidad digital homogeneizan los consumos.
+          </p>
+          <p>
+            <strong>Analítica Cultural:</strong> Reconocemos el riesgo latente de intentar reducir las complejas preferencias humanas y emocionales a simples coordenadas vectoriales. Generalizar el gusto de una generación basándose en matrices de dispersión matemática es una aproximación técnica útil para el software, pero metodológicamente incompleta sin una lectura social del contexto.
+          </p>
+          <p>
+            <em>Proyecto desarrollado para la materia de Analítica de Datos. Todos los derechos reservados por el equipo de desarrollo. 2026.</em>
+          </p>
+        </div>
+        <div class="contenedor-boton">
+          <a href="https://lucafled.github.io/RECOMENDADOR-FINAL/" class="btn-recomendador" target="_blank" rel="noopener noreferrer">
+            Probar Recomendador de Música Activo
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
