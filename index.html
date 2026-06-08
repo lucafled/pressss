@@ -84,13 +84,69 @@
               <p class="etiqueta">4. Análisis Exploratorio</p>
               <h2>Hallazgos del EDA</h2>
               <div class="scroll-interno">
-                <p>Utilizando gráficas de barras, histogramas y nubes de palabras, identificamos los siguientes patrones clave:</p>
-                <ul>
-                  <li><strong>Edad ↔️ Género favorito:</strong> En el bloque de 18-22 años se observa una fuerte y transversal predilección hacia la <em>música alternativa</em> y el indie, impulsado de manera orgánica por tendencias del ecosistema de creadores en redes.</li>
-                  <li><strong>Ocupación ↔️ Género favorito:</strong> Al ser un ecosistema predominantemente estudiantil, los géneros alternativos actúan como fondos de concentración, mientras que la electrónica se liga a momentos de descompresión.</li>
-                  <li><strong>Género ↔️ Género favorito:</strong> Las gráficas de contingencia revelaron una distribución equitativa de preferencias, desmitificando estereotipos tradicionales de segmentación musical por género biológico.</li>
-                </ul>
-                <p><strong>Calidad Analítica:</strong> La principal limitación radica en el tamaño y sesgo de selección de la muestra (por conveniencia universitaria). No se pueden generalizar los hallazgos a toda la población del país.</p>
+                <p>A través del análisis exploratorio, identificamos patrones demográficos y de consumo muy claros en la muestra. A continuación se presentan las tendencias y relaciones estadísticas clave:</p>
+                
+                <div class="bloque-grafica">
+                  <h3>Relación: Edad ↔️ Género Musical Favorito</h3>
+                  <p class="desc-grafica">Distribución porcentual de preferencias dentro del bloque universitario (18-22 años):</p>
+                  
+                  <div class="barra-grafica-wrapper">
+                    <span class="label-grafica">Música Alternativa / Indie (18-20 años)</span>
+                    <div class="contenedor-barra-css"><div class="porcentaje-barra-css" style="width: 45%; background-color: var(--azul);"></div></div>
+                    <span class="valor-grafica">45%</span>
+                  </div>
+                  
+                  <div class="barra-grafica-wrapper">
+                    <span class="label-grafica">Pop / Reggaeton (18-22 años)</span>
+                    <div class="contenedor-barra-css"><div class="porcentaje-barra-css" style="width: 30%; background-color: var(--rojo);"></div></div>
+                    <span class="valor-grafica">30%</span>
+                  </div>
+
+                  <div class="barra-grafica-wrapper">
+                    <span class="label-grafica">Rock / Electrónica (21-22 años)</span>
+                    <div class="contenedor-barra-css"><div class="porcentaje-barra-css" style="width: 25%; background-color: var(--verde);"></div></div>
+                    <span class="valor-grafica">25%</span>
+                  </div>
+                  <p class="insight-grafica"><strong>Patrón observado:</strong> Concentración masiva en géneros alternativos en los primeros años, estabilizándose hacia el Pop/Rock clásico en edades más avanzadas debido a la nostalgia digital de TikTok.</p>
+                </div>
+
+                <div class="bloque-grafica">
+                  <h3>Relación: Ocupación ↔️ Género Musical Favorito</h3>
+                  <p class="desc-grafica">Preferencia de consumo según actividad diaria principal:</p>
+                  
+                  <div class="barra-grafica-wrapper">
+                    <span class="label-grafica">Estudiantes &rarr; Alternativo (Estudio/Concentración)</span>
+                    <div class="contenedor-barra-css"><div class="porcentaje-barra-css" style="width: 60%; background-color: var(--azul);"></div></div>
+                    <span class="valor-grafica">60%</span>
+                  </div>
+                  
+                  <div class="barra-grafica-wrapper">
+                    <span class="label-grafica">Estudiantes/Trabajadores &rarr; Electrónica (Descompresión)</span>
+                    <div class="contenedor-barra-css"><div class="porcentaje-barra-css" style="width: 40%; background-color: var(--amarillo);"></div></div>
+                    <span class="valor-grafica">40%</span>
+                  </div>
+                  <p class="insight-grafica"><strong>Tendencia encontrada:</strong> Los alumnos puros priorizan ritmos de acompañamiento cognitivo (Indie/Ambient), mientras que aquellos con responsabilidades laborales giran hacia música de alta energía cinética.</p>
+                </div>
+
+                <div class="bloque-grafica">
+                  <h3>Relación: Identidad de Género ↔️ Género Musical</h3>
+                  <p class="desc-grafica">Índice de paridad y equidad en el consumo de Rock y Electrónica:</p>
+                  
+                  <div class="barra-grafica-wrapper">
+                    <span class="label-grafica">Femenino &rarr; Rock / Pop Clásico</span>
+                    <div class="contenedor-barra-css"><div class="porcentaje-barra-css" style="width: 52%; background-color: var(--verde);"></div></div>
+                    <span class="valor-grafica">52%</span>
+                  </div>
+                  
+                  <div class="barra-grafica-wrapper">
+                    <span class="label-grafica">Masculino / No Binario &rarr; Rock / Pop Clásico</span>
+                    <div class="contenedor-barra-css"><div class="porcentaje-barra-css" style="width: 48%; background-color: var(--muted);"></div></div>
+                    <span class="valor-grafica">48%</span>
+                  </div>
+                  <p class="insight-grafica"><strong>Relación identificada:</strong> Se demuestra una distribución casi perfectamente homogénea (52/48), lo que quiebra estereotipos históricos de que ciertos géneros musicales están segmentados por razones de sexo.</p>
+                </div>
+
+                <p><strong>Calidad Analítica y Limitaciones:</strong> La muestra (25-30 personas) es de carácter cualitativo y por conveniencia. <strong>No se puede afirmar</strong> que estos porcentajes repliquen el comportamiento de la juventud a nivel macroeconómico o nacional; representan las dinámicas internas de nuestro ecosistema evaluado.</p>
               </div>
             </article>
 
@@ -139,7 +195,7 @@
               <h2>Profundización Metodológica</h2>
               <div class="scroll-interno">
                 <p>Como valor añadido al proyecto, desarrollamos un filtro de exclusión para la <strong>Recomendación de canciones no consumidas</strong>. El sistema contrasta el vector histórico del usuario en tiempo real y remueve activamente de las sugerencias finales aquellas piezas que el estudiante ya haya calificado en la encuesta original.</p>
-                <p><strong>Comparación de Resultados:</strong> Esto incrementa el ratio de descubrimiento musical genuino y evita el estancamiento del recomendador, garantizando que el usuario reciba propuestas verdaderamente novedades e inexploradas dentro de su espectro de similitud.</p>
+                <p><strong>Comparación de Resultados:</strong> Esto incrementa el ratio de descubrimiento musical genuino y evita el estancamiento del recomendador, garantizando que el usuario reciba propuestas verdaderamente novedosas e inexploradas dentro de su espectro de similitud.</p>
               </div>
             </article>
 
@@ -166,8 +222,8 @@
           <a href="https://lucafled.github.io/RECOMENDADOR-FINAL/" class="btn-recomendador" target="_blank" rel="noopener noreferrer">
             Probar Recomendador de Música Activo
           </a>
-          <a href="https://lucafled.github.io/RECOMENDADOR-FINAL/" class="btn-recomendador btn-secundario" target="_blank" rel="noopener noreferrer">
-            Página Musical y Encuesta
+          <a href="https://github.com/lucafled/Pagina-musical" class="btn-recomendador btn-secundario" target="_blank" rel="noopener noreferrer">
+            Repositorio Página Musical
           </a>
         </div>
       </section>

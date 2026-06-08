@@ -279,15 +279,12 @@ h1 {
   .flecha { animation: none; }
 }
 
-/* ==========================================================================
-   Contenedor y Estilos para los dos Botones (Alineación Mejorada)
-   ========================================================================== */
 .contenedor-boton {
   margin-top: 3.5rem;
   display: flex;
   justify-content: center;
   gap: 1.5rem;
-  flex-wrap: wrap; /* Soporte para que se acomoden uno abajo del otro en móviles */
+  flex-wrap: wrap;
 }
 
 .btn-recomendador {
@@ -311,7 +308,6 @@ h1 {
   box-shadow: 0 12px 28px rgba(181, 72, 76, 0.4);
 }
 
-/* Variación del Segundo Botón (Estilo azul elegante) */
 .btn-recomendador.btn-secundario {
   background-color: var(--azul);
   box-shadow: 0 8px 24px rgba(39, 110, 146, 0.25);
@@ -324,4 +320,90 @@ h1 {
 
 .btn-recomendador:active {
   transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Estilos para las Gráficas Integradas del Panel 4
+   ========================================================================== */
+.bloque-grafica {
+  background: #fdfdfd;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.bloque-grafica h3 {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--texto);
+  margin-bottom: 0.25rem;
+}
+
+.desc-grafica {
+  font-size: 0.9rem !important;
+  color: var(--muted);
+  margin-bottom: 1rem !important;
+}
+
+.barra-grafica-wrapper {
+  display: grid;
+  grid-template-columns: 220px 1fr 45px;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.label-grafica {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contenedor-barra-css {
+  background-color: rgba(32, 33, 36, 0.06);
+  border-radius: 20px;
+  height: 12px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.porcentaje-barra-css {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease-in-out;
+}
+
+.valor-grafica {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--texto);
+  text-align: right;
+}
+
+.insight-grafica {
+  font-size: 0.9rem !important;
+  line-height: 1.4 !important;
+  background-color: var(--fondo);
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-top: 1rem !important;
+  margin-bottom: 0 !important;
+  border-left: 3px solid var(--azul);
+}
+
+@media (max-width: 600px) {
+  .barra-grafica-wrapper {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .valor-grafica {
+    text-align: left;
+    font-size: 0.85rem;
+  }
 }
