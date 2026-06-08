@@ -64,9 +64,6 @@
                 <p><strong>Variables Recopiladas:</strong> Datos demográficos (Edad, Ocupación, Identidad de Género Incluyente), Género musical favorito y la calificación cuantitativa individual (escala 1-5) para un catálogo seleccionado de 30 canciones icónicas.</p>
                 <p><strong>Ética de Datos:</strong> Implementamos un módulo obligatorio de <strong>Consentimiento Informado</strong> y un Aviso de Privacidad visible. La base de datos fue sometida a una <strong>anonimización estricta</strong> sustituyendo nombres y datos crudos por identificadores hash indexados (ID_Usuario), protegiendo la identidad de la comunidad estudiantil.</p>
               </div>
-              <div class="visual contenedor-foto">
-                <img src="perfilrespuesta.png" alt="Variables y perfil de la encuesta" class="foto-panel">
-              </div>
             </article>
 
             <article class="panel panel-limpieza">
@@ -89,14 +86,11 @@
               <div class="scroll-interno">
                 <p>Utilizando gráficas de barras, histogramas y nubes de palabras, identificamos los siguientes patrones clave:</p>
                 <ul>
-                  <li><strong>Edad ↔️ Género favorito:</strong> En el bloque de 18-22 años se observa una fuerte y transversal predilección hacia la <em>música alternativa</em> y el indie, impulsado de manera orgánica por tendencias del ecosistema de creadores en redes.</li>
-                  <li><strong>Ocupación ↔️ Género favorito:</strong> Al ser un ecosistema predominantemente estudiantil, los géneros alternativos actúan como fondos de concentración, mientras que la electrónica se liga a momentos de descompresión.</li>
-                  <li><strong>Género ↔️ Género favorito:</strong> Las gráficas de contingencia revelaron una distribución equitativa de preferencias, desmitificando estereotipos tradicionales de segmentación musical por género biológico.</li>
+                  <li><strong>Edad -> Género favorito:</strong> En el bloque de 18-22 años se observa una fuerte y transversal predilección hacia la <em>música alternativa</em> y el indie, impulsado de manera orgánica por tendencias del ecosistema de creadores en redes.</li>
+                  <li><strong>Ocupación -> Género favorito:</strong> Al ser un ecosistema predominantemente estudiantil, los géneros alternativos actúan como fondos de concentración, mientras que la electrónica se liga a momentos de descompresión.</li>
+                  <li><strong>Género -> Género favorito:</strong> Las gráficas de contingencia revelaron una distribución equitativa de preferencias, desmitificando estereotipos tradicionales de segmentación musical por género biológico.</li>
                 </ul>
                 <p><strong>Calidad Analítica:</strong> La principal limitación radica en el tamaño y sesgo de selección de la muestra (por conveniencia universitaria). No se pueden generalizar los hallazgos a toda la población del país.</p>
-              </div>
-              <div class="visual contenedor-foto">
-                <img src="generomusical.png" alt="Distribución de géneros del EDA" class="foto-panel">
               </div>
             </article>
 
@@ -106,13 +100,10 @@
               <div class="scroll-interno">
                 <p><strong>Explicación y Justificación:</strong> El promedio simple es sumamente vulnerable al sesgo de muestras pequeñas (una canción con un único voto de 5 estrellas tendría un promedio perfecto de 5.0). El Promedio Bayesiano corrige esto introduciendo una constante de amortiguación basada en la media global y un número mínimo de votos requeridos.</p>
                 <p><strong>Fórmula implementada:</strong></p>
-                <p style="text-align:center; font-family:monospace; background:#f5f0e8; padding:0.5rem; border-radius:4px;">
+                <p style="text-align:center; font-family:monospace; background:#f5f0e8; padding:0.5rem; border-radius:4px; margin: 1rem 0;">
                   BR = (v * R + m * C) / (v + m)
                 </p>
                 <p>Donde <em>v</em> es el número de votos de la canción, <em>R</em> su promedio simple, <em>m</em> el umbral mínimo de votos del catálogo, y <em>C</em> la media de calificaciones de todo el dataset. Así, las canciones poco votadas son arrastradas de forma segura hacia la media hasta ganar representatividad estadística.</p>
-              </div>
-              <div class="visual contenedor-foto">
-                <img src="cancionmejorvalorada.png" alt="Análisis de Calificaciones con Promedio Bayesiano" class="foto-panel">
               </div>
             </article>
 
@@ -126,9 +117,6 @@
                   <li><strong>Formato Largo (Long):</strong> Estructura transaccional nativa <code>[ID_Usuario, ID_Cancion, Calificacion]</code>.</li>
                   <li><strong>Formato Ancho (Wide) / Matriz Ítem-Usuario:</strong> Tabla pivoteada tridimensional donde las filas representan canciones indexadas, las columnas corresponden a los ID anonimizados de los usuarios, y las intersecciones albergan los pesos vectoriales de calificación limpia.</li>
                 </ul>
-              </div>
-              <div class="visual contenedor-foto">
-                <img src="rockyenergia.png" alt="Preparación de matrices vectoriales" class="foto-panel">
               </div>
             </article>
 
@@ -144,9 +132,6 @@
                   <li>Clásicos generacionales como "Billie Jean" de Michael Jackson y "Smells Like Teen Spirit" de Nirvana presentaron las vecindades más robustas debido a su alta tasa de interacción y reconocimiento.</li>
                 </ul>
               </div>
-              <div class="visual contenedor-foto">
-                <img src="electronicaymov.png" alt="Similitud y kNN de canciones" class="foto-panel">
-              </div>
             </article>
 
             <article class="panel panel-adicional">
@@ -155,9 +140,6 @@
               <div class="scroll-interno">
                 <p>Como valor añadido al proyecto, desarrollamos un filtro de exclusión para la <strong>Recomendación de canciones no consumidas</strong>. El sistema contrasta el vector histórico del usuario en tiempo real y remueve activamente de las sugerencias finales aquellas piezas que el estudiante ya haya calificado en la encuesta original.</p>
                 <p><strong>Comparación de Resultados:</strong> Esto incrementa el ratio de descubrimiento musical genuino y evita el estancamiento del recomendador, garantizando que el usuario reciba propuestas verdaderamente novedosas e inexploradas dentro de su espectro de similitud.</p>
-              </div>
-              <div class="visual contenedor-foto">
-                <img src="emociones.png" alt="Mapeo extendido de analítica" class="foto-panel">
               </div>
             </article>
 
